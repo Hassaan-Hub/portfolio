@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         htmlElement.setAttribute('data-theme', theme);
 
         if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', theme === 'dark' ? '#080c14' : '#f6f8fc');
+            themeColorMeta.setAttribute('content', theme === 'dark' ? '#0b0d10' : '#f4f3ed');
         }
 
         if (themeToggleBtn) {
@@ -96,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Restore a saved choice, otherwise use the operating system preference
     const savedTheme = localStorage.getItem(THEME_KEY);
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
+        applyTheme(savedTheme || (systemPrefersDark ? 'dark' : 'light'));
 
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', () => {
@@ -304,11 +304,10 @@ document.addEventListener('DOMContentLoaded', () => {
        ====================================================================== */
     const typewriterElement = document.getElementById('typewriter');
     const words = [
-        'Frontend Developer',
-        'React & Next.js Developer',
-        'Firebase Web App Developer',
-        'Learning Full-Stack Development',
-        'Web App Developer'
+        'MERN Stack Developer',
+        'Full-Stack App Builder',
+        'AI-Powered Web Developer',
+        'UI & Product Designer'
     ];
 
     const startTypewriter = () => {
@@ -573,6 +572,116 @@ document.addEventListener('DOMContentLoaded', () => {
                 card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
                 card.style.setProperty('--my', `${event.clientY - rect.top}px`);
             });
+        });
+    }
+
+    /* ======================================================================
+       7e. Project card depth — subtle pointer tilt on desktop
+       ====================================================================== */
+    if (hasFinePointer.matches && !prefersReducedMotion.matches) {
+        document.querySelectorAll('.project-card').forEach((card) => {
+            card.addEventListener('pointermove', (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+                card.style.setProperty('--tilt-x', `${(-y * 2.2).toFixed(2)}deg`);
+                card.style.setProperty('--tilt-y', `${(x * 2.2).toFixed(2)}deg`);
+            });
+
+            card.addEventListener('pointerleave', () => {
+                card.style.setProperty('--tilt-x', '0deg');
+                card.style.setProperty('--tilt-y', '0deg');
+            });
+        });
+    }
+
+    /* ======================================================================
+       7f. Ask AI — local answers from Hassaan's portfolio information
+       ====================================================================== */
+    const askAiToggle = document.getElementById('ask-ai-toggle');
+    const askAiPanel = document.getElementById('ask-ai-panel');
+    const askAiClose = document.getElementById('ask-ai-close');
+    const askAiForm = document.getElementById('ask-ai-form');
+    const askAiInput = document.getElementById('ask-ai-input');
+    const askAiMessages = document.getElementById('ask-ai-messages');
+
+    if (askAiToggle && askAiPanel && askAiMessages) {
+        const setAskAiOpen = (isOpen) => {
+            askAiPanel.hidden = !isOpen;
+            askAiToggle.setAttribute('aria-expanded', String(isOpen));
+            askAiToggle.classList.toggle('is-open', isOpen);
+            if (isOpen) window.setTimeout(() => askAiInput?.focus(), 120);
+            else askAiToggle.focus();
+        };
+
+        const addAskAiMessage = (text, type) => {
+            const message = document.createElement('div');
+            message.className = `ask-ai-message ask-ai-message-${type}`;
+            if (type === 'assistant') {
+                const label = document.createElement('span');
+                label.className = 'ask-ai-message-label';
+                label.textContent = "Hassaan's assistant";
+                message.appendChild(label);
+            }
+            const paragraph = document.createElement('p');
+            paragraph.textContent = text;
+            message.appendChild(paragraph);
+            askAiMessages.appendChild(message);
+            askAiMessages.scrollTop = askAiMessages.scrollHeight;
+        };
+
+        const answerAskAi = (question) => {
+            const q = question.toLowerCase();
+            if (/journey|route|travel|destination/.test(q)) {
+                return 'Journey Route is a Pakistan-first trip planner. People can plan a route and share live journey progress with trusted contacts; location sharing stays off until they choose who can follow and for how long. Distances are estimates, and the app does not claim live traffic data.';
+            }
+            if (/design|ui|ux|interface|visual|look/.test(q)) {
+                return 'Hassaan enjoys designing clean, intuitive interfaces with clear layouts, thoughtful details and smooth interactions. He can take a full-stack product from its first idea through to a polished user experience.';
+            }
+            if (/ai|artificial|gemini|smart/.test(q)) {
+                return 'Hassaan can build full-stack applications with AI-powered features. His GenAI project uses Google Gemini to create personalized interview preparation reports, questions and roadmaps.';
+            }
+            if (/project|portfolio|built|work|app/.test(q)) {
+                return 'Hassaan’s featured projects include Journey Route, GenAI (an AI interview preparation app), HCM Lite (an HR management platform), MaintainIQ and several responsive web applications. Explore the Projects section for details and available demos.';
+            }
+            if (/stack|technology|technologies|tech|mern|react|node|mongo|express/.test(q)) {
+                return 'Hassaan is a MERN stack developer: MongoDB, Express, React and Node.js. His portfolio also includes work with JavaScript, Next.js, Firebase, Tailwind CSS and Google Gemini.';
+            }
+            if (/contact|email|hire|reach|available/.test(q)) {
+                return 'You can contact Hassaan at hassaanali994@gmail.com, or use the Contact section to send a message.';
+            }
+            if (/build|create|make|develop|can he|what does|what do/.test(q)) {
+                return 'Hassaan can build full-stack web applications with the MERN stack, integrate AI-powered features and design responsive interfaces with polished interactions. Take a look at Journey Route, GenAI and the other featured projects below.';
+            }
+            if (/who|name|about|hassaan|farid/.test(q)) {
+                return 'Hassaan Farid is a MERN stack developer based in Karachi, Pakistan. He builds full-stack applications, works with AI features and enjoys crafting thoughtful interface designs.';
+            }
+            return 'I can share details about Hassaan Farid’s MERN stack, full-stack and AI work, design skills, Journey Route project or contact information. Try asking about one of those.';
+        };
+
+        const submitAskAiQuestion = (question) => {
+            const trimmed = question.trim();
+            if (!trimmed) return;
+            addAskAiMessage(trimmed, 'user');
+            askAiInput.value = '';
+            window.setTimeout(() => addAskAiMessage(answerAskAi(trimmed), 'assistant'), 350);
+        };
+
+        askAiToggle.addEventListener('click', () => setAskAiOpen(askAiPanel.hidden));
+        askAiClose?.addEventListener('click', () => setAskAiOpen(false));
+        askAiForm?.addEventListener('submit', (event) => {
+            event.preventDefault();
+            submitAskAiQuestion(askAiInput.value);
+            askAiInput.focus();
+        });
+        document.querySelectorAll('[data-ask-question]').forEach((button) => {
+            button.addEventListener('click', () => {
+                submitAskAiQuestion(button.dataset.askQuestion || '');
+                askAiInput?.focus();
+            });
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !askAiPanel.hidden) setAskAiOpen(false);
         });
     }
 
