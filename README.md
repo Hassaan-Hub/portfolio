@@ -2,9 +2,9 @@
 
 Live site: **https://hassaan-tau.vercel.app/**
 
-A static, dependency-free portfolio built with plain HTML, CSS and JavaScript. No framework,
-no build step required — open `index.html` and it runs. Vite is only there as a convenience
-dev server / bundler for deployment.
+A static portfolio built with plain HTML, CSS and JavaScript. Use `npm run dev` for local
+preview, and `npm run build` for deployment.
+No third-party mapping or animation service is required at runtime.
 
 ## Structure
 
@@ -13,6 +13,8 @@ index.html                 markup, SEO meta, JSON-LD, all content
 genai.html                 GenAI case study page — overview, features, tech, AI flow,
                            screenshot gallery and project links
 style.css                  dark/light theme, layout, responsive + motion rules
+portfolio.css              ordered base + redesign CSS entry for consistent builds
+studio.css                 portfolio palette, typography, globe layout and scroll effects
 script.js                  theme, navigation, typewriter, filters, lightbox, contact form
 scripts/
   capture-projects.mjs     re-captures the live screenshots for every project card
@@ -28,9 +30,20 @@ public/
 
 ## Project screenshots
 
-Each project card shows a real screenshot of the deployed app inside a browser-chrome frame.
-Cards with more than one image cross-fade through them on hover (a "live preview"), and
-clicking a card opens a lightbox with all of its screens.
+The Next.js filter includes **School Management SaaS** (owner-confirmed), **HCM Lite — HR Management** and **SetTube — Video Platform**,
+verified against their local source manifests. Journey Route is React + Vite. SetTube's
+current local code uses Next.js App Router + TypeScript and an Express/SQLite API; its UI
+preview link and screenshots represent the earlier frontend version.
+
+The first three projects retain the order School Management SaaS → Journey Route → Khidmat.
+On larger screens they form a sticky card stack. Chapter headings and project media use
+native CSS scroll timelines where supported, with existing reveal behavior as a fallback.
+Reduced motion disables decorative text, scroll and city animations. The hero uses the owner-provided portrait. The full-width footer illustration is inspired by Memon Goth, with moving cars and an airplane.
+
+Projects with captured application screens show real screenshots inside a browser frame.
+School Management SaaS and Khidmat use designed covers, while Journey Route has a route
+illustration. Screenshot cards cross-fade between available images on hover and open a
+lightbox with all their captured screens.
 
 The images are generated, not hand-drawn:
 
@@ -85,3 +98,7 @@ Upload `dist/` to Vercel, Netlify, GitHub Pages or any static host. `base: './'`
 
 If you change the domain, update the `canonical` link, `og:url`, `sitemap.xml`, `robots.txt`
 and the JSON-LD `url` in `index.html`.
+
+Project stack audit: School Management SaaS — Next.js (owner confirmed); HCM Lite and SetTube — Next.js (local manifests); Journey Route, GenAI, E-Commerce and Todo — React/Vite (local manifests); HealthMate, MaintainIQ and UserPanel — JavaScript/Firebase (source scripts). Khidmat remains Web only until its source stack can be verified.
+
+Latest visual direction: static, readable headings; compact-on-scroll navigation; owner-provided Saylani Modern Web Application Development (Batch 18) completion photograph. No award claims. The Naya Nazimabad IT Park footer illustration references the angular cream portal, repeated roof fins and glass frontage shown in the public campus rendering: https://www.instagram.com/p/DfSsWilE8D1/ . The reference portfolio was reviewed for navigation and scrolling: https://muhammadkaif.karvanx.com/ .

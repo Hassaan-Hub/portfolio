@@ -30,7 +30,7 @@
         content="Hassaan Farid is a MERN stack developer from Karachi, Pakistan who builds polished full-stack web applications, AI-powered features and thoughtful user interfaces.">
     <meta name="author" content="Hassaan Farid">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#0b0d10">
+    <meta name="theme-color" content="#080d19">
     <link rel="canonical" href="https://hassaan-tau.vercel.app/">
 
     <!-- ================= Open Graph / Social ================= -->
@@ -122,7 +122,7 @@
     </noscript>
 
     <!-- ================= Custom CSS ================= -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css">
 </head>
 
 <body>
@@ -137,7 +137,7 @@
     <header class="navbar" id="navbar">
         <div class="nav-container">
             <a href="#home" class="logo" aria-label="Hassaan.dev — back to top">
-                <span class="logo-accent">&lt;</span>Hassaan<span class="logo-accent">.dev /&gt;</span>
+                <svg class="brand-symbol" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="19" fill="#111c35"/><path d="M17 18v29m0-15h17V18m0 14v15m0-15h14m-14-14h17" fill="none" stroke="#e7eeff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="49" cy="46" r="5" fill="#7de6d0"/></svg><span class="studio-wordmark">HASSAAN FARID<br><small>DEVELOPER &amp; DESIGNER</small></span>
             </a>
 
             <nav class="nav-menu" id="nav-menu" aria-label="Primary">
@@ -203,11 +203,12 @@
                 <div class="hero-content">
                     <div class="badge">
                         <span class="badge-dot" aria-hidden="true"></span>
-                        Based in Karachi, Pakistan
+                        Independent developer &middot; Karachi, PK
                     </div>
 
                     <h1 class="hero-title" id="hero-title">
-                        Hi, I'm <span class="text-gradient">Hassaan Farid</span>
+                        <span class="heading-line">Built to</span>
+                        <span class="heading-line hero-outline">stand out<span class="hero-period">.</span></span>
                     </h1>
 
                     <h2 class="hero-subtitle">
@@ -215,11 +216,11 @@
                             class="cursor-blink" aria-hidden="true">|</span>
                     </h2>
 
-                    <p class="hero-stack">MongoDB &bull; Express &bull; React &bull; Node.js</p>
+                    <p class="hero-stack">DESIGN MINDED. FULL STACK. PRODUCT FOCUSED.</p>
 
                     <p class="hero-description">
-                        I build complete web applications with the MERN stack, shape polished and intuitive interfaces,
-                        and bring AI-powered features into products from the first idea to the finished experience.
+                        I'm Hassaan. I turn ambitious ideas into thoughtful web products.
+                        From the first sketch to the final line of code, I care about the details.
                     </p>
 
                     <div class="hero-ctas">
@@ -229,7 +230,7 @@
                                 aria-hidden="true">
                                 <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"></path>
                             </svg>
-                            View My Projects
+                            Explore my work
                         </a>
                         <a href="assets/cv/Muhammad_Hassaan_CV.pdf" download class="btn btn-secondary"
                             aria-label="Download my CV as a PDF">
@@ -282,26 +283,12 @@
                     </div>
                 </div>
 
-                <!-- Hero visual: floating technology badges -->
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="hero-blob-wrapper">
-                        <div class="tech-stack-graphic">
-                            <span class="graphic-node node-html">HTML</span>
-                            <span class="graphic-node node-css">CSS</span>
-                            <span class="graphic-node node-js">JavaScript</span>
-                            <span class="graphic-node node-react">React</span>
-                            <span class="graphic-node node-next">Next.js</span>
-                            <span class="graphic-node node-firebase">Firebase</span>
-                            <span class="graphic-node node-node">Node.js</span>
-                            <span class="graphic-node node-mongo">MongoDB</span>
-                            <div class="graphic-center">
-                                <span class="code-bracket">{</span>
-                                <span class="code-slash">&lt;/&gt;</span>
-                                <span class="code-bracket">}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <figure class="hero-visual portrait-stage">
+                    <div class="portrait-label"><span>THE PERSON BEHIND THE PIXELS</span><span>01 / HELLO</span></div>
+                    <div class="portrait-frame"><img src="assets/img/hassaan-portrait.jpg" alt="Hassaan Farid, full-stack developer based in Karachi" width="1086" height="1448" fetchpriority="high" decoding="async"><span class="portrait-corner" aria-hidden="true">HF.</span></div>
+                    <figcaption><span><strong>Hassaan Farid</strong><small>Full-stack developer &amp; product builder</small></span><span class="portrait-location">Karachi, Pakistan ↗</span></figcaption>
+                </figure>
+                <div class="hero-footnote"><span>FULL-STACK DEVELOPMENT &amp; DIGITAL CRAFT</span><a href="#projects">SCROLL TO EXPLORE <span>↓</span></a><span>BASED IN PAKISTAN · BUILDING FOR THE WEB</span></div>
             </div>
 
             <a href="#about" class="scroll-down-indicator" aria-label="Scroll to the About section">
@@ -343,8 +330,8 @@
         <section class="section about" id="about" aria-labelledby="about-title">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="subtitle text-gradient">Discover</span>
-                    <h2 class="title" id="about-title">About Me</h2>
+                    <span class="subtitle text-gradient">01 / The person behind the pixels</span>
+                    <h2 class="title" id="about-title"><span class="heading-line">Curiosity drives.</span><span class="heading-line">Craft delivers.</span></h2>
                     <div class="underline" aria-hidden="true"></div>
                 </div>
 
@@ -416,8 +403,8 @@
         <section class="section skills" id="skills" aria-labelledby="skills-title">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="subtitle text-gradient">My Toolkit</span>
-                    <h2 class="title" id="skills-title">Technical Skills</h2>
+                    <span class="subtitle text-gradient">02 / Tools of the trade</span>
+                    <h2 class="title" id="skills-title"><span class="heading-line">The right tools.</span><span class="heading-line">The whole picture.</span></h2>
                     <div class="underline" aria-hidden="true"></div>
                 </div>
 
@@ -535,24 +522,62 @@
         <section class="section projects" id="projects" aria-labelledby="projects-title">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="subtitle text-gradient">My Work</span>
-                    <h2 class="title" id="projects-title">Featured Projects</h2>
+                    <span class="subtitle text-gradient">03 / Selected work</span>
+                    <h2 class="title" id="projects-title"><span class="heading-line">Less talk.</span><span class="heading-line">More building<span class="hero-period">.</span></span></h2>
                     <div class="underline" aria-hidden="true"></div>
                 </div>
 
                 <!-- Projects Filter Controls -->
                 <div class="projects-filter" role="group" aria-label="Filter projects by category">
                     <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-btn" type="button" data-filter="nextjs" aria-pressed="false">Next.js</button>
                     <button class="filter-btn" type="button" data-filter="react" aria-pressed="false">React</button>
                     <button class="filter-btn" type="button" data-filter="firebase" aria-pressed="false">Firebase</button>
+                    <button class="filter-btn" type="button" data-filter="javascript" aria-pressed="false">JavaScript</button>
                     <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
                 </div>
-                <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 9 projects.</p>
+                <p class="filter-status" id="filter-status" role="status" aria-live="polite">Showing all 11 projects.</p>
 
                 <!-- Projects Grid -->
                 <div class="projects-grid reveal-stagger">
+                    <div class="project-stack">
+                    <!-- Featured product: School Management SaaS -->
+                    <article class="project-card glass-card school-card" data-category="nextjs react web">
+                        <div class="project-media">
+                            <div class="project-cover school-cover">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m8 24 24-14 24 14-24 14L8 24Z" />
+                                    <path d="M18 30v15c8 8 20 8 28 0V30M56 24v20" />
+                                </svg>
+                                <span class="project-cover-kicker">CURRENTLY BUILDING</span>
+                                <strong>School Management</strong>
+                                <span>A SaaS product for schools</span>
+                            </div>
+                            <span class="project-badge project-badge-dev">In Development</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>School Management SaaS</h3>
+                            <p class="project-description">
+                                My current SaaS product: a school management application being built to bring
+                                everyday school operations into one place. Follow along as the product takes shape.
+                            </p>
+                            <div class="project-tech-tags">
+                                <span>Next.js</span>
+                                <span>React</span>
+                                <span>SaaS</span>
+                                <span>School Management</span>
+                                <span>Web Application</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#contact" class="project-link project-link-primary" aria-label="Ask Hassaan about School Management SaaS">
+                                    Ask about the product
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- Featured recent project: Journey Route -->
-                    <article class="project-card glass-card journey-card" data-category="web">
+                    <article class="project-card glass-card journey-card" data-category="react web">
                         <div class="project-media journey-media">
                             <div class="journey-preview" aria-hidden="true">
                                 <div class="journey-map-grid"></div>
@@ -585,6 +610,8 @@
                             </p>
                             <div class="project-tech-tags">
                                 <span>Pakistan-first trip planning</span>
+                                <span>React</span>
+                                <span>Vite</span>
                                 <span>Live journey sharing</span>
                                 <span>Consent-first location</span>
                             </div>
@@ -599,6 +626,39 @@
                         </div>
                     </article>
 
+                    <!-- Hackathon 2: Khidmat -->
+                    <article class="project-card glass-card" data-category="web">
+                        <div class="project-media">
+                            <div class="project-cover khidmat-cover">
+                                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M24 20 14 30l18 20 18-20-10-10-8 6-8-6Z" />
+                                    <path d="m4 20 10-8 12 10M60 20l-10-8-12 10M24 32l8 8 8-8" />
+                                </svg>
+                                <span class="project-cover-kicker">HACKATHON 2</span>
+                                <strong>Khidmat</strong>
+                                <span>Built for the hackathon</span>
+                            </div>
+                            <span class="project-badge">Hackathon Build</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Khidmat</h3>
+                            <p class="project-description">
+                                A web application built for Hackathon 2, bringing an idea to life through
+                                hands-on development during the event.
+                            </p>
+                            <div class="project-tech-tags">
+                                <span>Hackathon 2</span>
+                                <span>Web Application</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#contact" class="project-link project-link-primary" aria-label="Ask Hassaan about Khidmat, the Hackathon 2 project">
+                                    Ask about the project
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    </div>
                     <!-- Project: GenAI — AI Interview Preparation Platform -->
                     <article class="project-card glass-card genai-card" data-category="react web">
                         <div class="project-media">
@@ -689,7 +749,7 @@
                     </article>
 
                     <!-- Project 2: HCM Lite (Saylani Hackathon) -->
-                    <article class="project-card glass-card" data-category="react web">
+                    <article class="project-card glass-card" data-category="nextjs react web">
                         <div class="project-media">
                             <div class="shot-chrome" aria-hidden="true">
                                 <span class="shot-dots"><i></i><i></i><i></i></span>
@@ -718,7 +778,7 @@
                             <span class="project-badge">Hackathon Build</span>
                         </div>
                         <div class="project-body">
-                            <h3>HCM Lite</h3>
+                            <h3>HCM Lite — HR Management</h3>
                             <p class="project-description">
                                 Human Capital Management platform built for the Saylani Hackathon &mdash; role-scoped
                                 workspaces for Admin, HR and Employee with attendance, leave approvals, payroll runs and
@@ -749,7 +809,7 @@
                     </article>
 
                     <!-- Project 3: MaintainIQ -->
-                    <article class="project-card glass-card" data-category="firebase web">
+                    <article class="project-card glass-card" data-category="javascript firebase web">
                         <div class="project-media">
                             <div class="shot-chrome" aria-hidden="true">
                                 <span class="shot-dots"><i></i><i></i><i></i></span>
@@ -820,7 +880,7 @@
                     </article>
 
                     <!-- Project 4: HealthMate (HTML / CSS / JavaScript + Firebase) -->
-                    <article class="project-card glass-card" data-category="firebase web">
+                    <article class="project-card glass-card" data-category="javascript firebase web">
                         <div class="project-media">
                             <div class="shot-chrome" aria-hidden="true">
                                 <span class="shot-dots"><i></i><i></i><i></i></span>
@@ -961,7 +1021,7 @@
                     </article>
 
                     <!-- Project 6: SetTube (in development) -->
-                    <article class="project-card glass-card" data-category="react web">
+                    <article class="project-card glass-card" data-category="nextjs react web">
                         <div class="project-media">
                             <div class="shot-chrome" aria-hidden="true">
                                 <span class="shot-dots"><i></i><i></i><i></i></span>
@@ -984,18 +1044,19 @@
                             <span class="project-badge project-badge-dev">In Development</span>
                         </div>
                         <div class="project-body">
-                            <h3>SetTube</h3>
+                            <h3>SetTube — Video Platform</h3>
                             <p class="project-description">
-                                A YouTube-inspired video platform currently under development. The frontend is being
-                                built with a focus on creating a modern and user-friendly video browsing experience.
-                                Backend functionality will be added in a future development phase.
+                                A YouTube-inspired video platform, now built with Next.js App Router and TypeScript,
+                                backed by an Express and SQLite API. The live UI preview shows an earlier frontend build;
+                                the current full-stack version is in local development.
                             </p>
                             <div class="project-tech-tags">
                                 <span>React</span>
-                                <span>JavaScript</span>
+                                <span>Next.js</span>
+                                <span>TypeScript</span>
                                 <span>Tailwind CSS</span>
-                                <span>React Router</span>
-                                <span>Vite</span>
+                                <span>Express</span>
+                                <span>SQLite</span>
                             </div>
                             <div class="project-links">
                                 <a href="https://settube.vercel.app/" target="_blank" rel="noopener noreferrer"
@@ -1083,7 +1144,7 @@
 
                     <!-- Project 8: UserPanel -->
 
-                    <article class="project-card glass-card" data-category="firebase web">
+                    <article class="project-card glass-card" data-category="javascript firebase web">
                         <div class="project-media">
                             <div class="shot-chrome" aria-hidden="true">
                                 <span class="shot-dots"><i></i><i></i><i></i></span>
@@ -1156,11 +1217,16 @@
         <section class="section education" id="education" aria-labelledby="education-title">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="subtitle text-gradient">Qualifications</span>
-                    <h2 class="title" id="education-title">My Education</h2>
+                    <span class="subtitle text-gradient">04 / Always learning</span>
+                    <h2 class="title" id="education-title"><span class="heading-line">A work in progress.</span><span class="heading-line">By choice.</span></h2>
                     <div class="underline" aria-hidden="true"></div>
                 </div>
 
+
+                <article class="course-completion reveal">
+                    <a class="course-photo" href="assets/img/course-completion.jpg" target="_blank" rel="noopener noreferrer" aria-label="View Hassaan's Saylani course completion photograph"><img src="assets/img/course-completion.jpg" alt="Hassaan receiving his Saylani Modern Web Application Development course completion certificate" width="888" height="1120" loading="lazy" decoding="async"><span>View completion photograph ↗</span></a>
+                    <div class="course-copy"><span class="course-eyebrow">COURSE COMPLETED / BATCH 18</span><h3>Modern Web<br>Application Development.</h3><p class="course-issuer">Saylani I.T. Training Programme</p><p>I completed the Modern Web Application Development course, Batch 18, at Saylani I.T. Training Programme. This certificate marks the completion of my training and an important step in my journey as a web developer.</p><p>I continue to put that learning into practice through the full-stack applications and products featured in this portfolio.</p><a href="assets/img/course-completion.jpg" target="_blank" rel="noopener noreferrer" class="project-link">View certificate photograph ↗</a></div>
+                </article>
                 <div class="timeline">
                     <div class="timeline-item left reveal">
                         <div class="timeline-dot" aria-hidden="true"></div>
@@ -1196,8 +1262,8 @@
         <section class="section contact" id="contact" aria-labelledby="contact-title">
             <div class="container">
                 <div class="section-header reveal">
-                    <span class="subtitle text-gradient">Get In Touch</span>
-                    <h2 class="title" id="contact-title">Contact Me</h2>
+                    <span class="subtitle text-gradient">05 / Your next big idea</span>
+                    <h2 class="title" id="contact-title"><span class="heading-line">Let's make</span><span class="heading-line">something matter<span class="hero-period">.</span></span></h2>
                     <div class="underline" aria-hidden="true"></div>
                 </div>
 
@@ -1337,6 +1403,11 @@
 
     <!-- ================= Footer ================= -->
     <footer class="footer">
+        <section class="campus-scene" id="campus" aria-labelledby="campus-title">
+            <div class="container campus-heading"><div><span>ROOTED IN LEARNING. BUILT WITH CURIOSITY.</span><h2 id="campus-title">A place for<br>the next generation.</h2></div><div><p>Saylani IT Park<br><strong>Naya Nazimabad, Karachi</strong></p><a href="#home">Back to the top ↑</a></div></div>
+            <div class="campus-landscape"><img src="assets/img/naya-nazimabad-it-park.svg" alt="Architectural illustration inspired by Saylani IT Park at Naya Nazimabad: an angular cream entrance frame, repeated roof fins and a glass frontage" width="1500" height="620" loading="eager"><div class="campus-car car-east" aria-hidden="true">🚙</div><div class="campus-car car-west" aria-hidden="true">🚗</div></div>
+            <div class="container campus-caption"><span>SAYLANI IT PARK · NAYA NAZIMABAD</span><span>Architectural illustration / Karachi</span></div>
+        </section>
         <div class="container footer-container">
             <div class="footer-brand">
                 <a href="#home" class="footer-logo" aria-label="Hassaan.dev — back to top">
@@ -1355,6 +1426,7 @@
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#education">Education</a></li>
+                    <li><a href="#campus">IT Park illustration</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -1378,6 +1450,9 @@
                 </ul>
             </div>
         </div>
+
+
+
 
         <div class="footer-bottom">
             <div class="container footer-bottom-inner">

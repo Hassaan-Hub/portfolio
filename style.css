@@ -3348,6 +3348,53 @@ body::before {
     transform: scale(1.04);
 }
 
+.school-card {
+    grid-column: 1 / -1;
+    border-color: rgba(183, 238, 101, 0.26);
+}
+
+.project-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 260px;
+    padding: 3.5rem 1.5rem 2.5rem;
+    color: #e8f2e7;
+    text-align: center;
+    background: radial-gradient(ellipse at top, rgba(183, 238, 101, 0.16), transparent 75%), #111b18;
+}
+
+.project-cover svg {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0.35rem;
+    color: #b7ee65;
+}
+
+.project-cover-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: #b7ee65;
+}
+
+.project-cover strong {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+}
+
+.project-cover > span:last-child {
+    font-size: 0.85rem;
+    color: #bacaba;
+}
+
+.khidmat-cover {
+    background: radial-gradient(ellipse at top, rgba(96, 165, 250, 0.17), transparent 75%), #111b24;
+}
+
 .journey-card {
     grid-column: 1 / -1;
     display: grid;

@@ -1,0 +1,4 @@
+/* One ordered CSS entry keeps the shared base before the portfolio redesign
+   in both direct-file previews and Vite's multiple-page production build. */
+@import './style.css';
+@import './studio.css';

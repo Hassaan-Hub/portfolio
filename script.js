@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
         htmlElement.setAttribute('data-theme', theme);
 
         if (themeColorMeta) {
-            themeColorMeta.setAttribute('content', theme === 'dark' ? '#0b0d10' : '#f4f3ed');
+            themeColorMeta.setAttribute('content', theme === 'dark' ? '#080d19' : '#f1f4fb');
         }
 
         if (themeToggleBtn) {
@@ -259,9 +259,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    let lastNavbarScroll = window.scrollY;
     const updateOnScroll = () => {
         if (navbar) {
             navbar.classList.toggle('scrolled', window.scrollY > 24);
+            if (Math.abs(window.scrollY - lastNavbarScroll) > 8) {
+                navbar.classList.toggle('is-compact', window.scrollY > lastNavbarScroll && window.scrollY > 220);
+                lastNavbarScroll = window.scrollY;
+            }
+            if (window.scrollY < 100) navbar.classList.remove('is-compact');
         }
 
         if (progressBar) {
@@ -364,6 +370,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const projectCards = Array.from(document.querySelectorAll('.project-card'));
     const filterStatus = document.getElementById('filter-status');
     const FADE_MS = prefersReducedMotion.matches ? 0 : 220;
+    const filterTimers = new WeakMap();
+    let filterLayoutTimer;
 
     filterButtons.forEach((button) => {
         button.addEventListener('click', () => {
@@ -379,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let visibleCount = 0;
 
             projectCards.forEach((card) => {
+                window.clearTimeout(filterTimers.get(card));
                 const categories = (card.dataset.category || '').split(/\s+/);
                 const shouldShow = filterValue === 'all' || categories.includes(filterValue);
 
@@ -404,10 +413,13 @@ document.addEventListener('DOMContentLoaded', () => {
                         card.classList.add('hide');
                     } else {
                         card.classList.add('is-hiding');
-                        window.setTimeout(() => card.classList.add('hide'), FADE_MS);
+                        filterTimers.set(card, window.setTimeout(() => card.classList.add('hide'), FADE_MS));
                     }
                 }
             });
+
+            window.clearTimeout(filterLayoutTimer);
+            filterLayoutTimer = window.setTimeout(measureSections, isReducedMotion ? 0 : FADE_MS + 20);
 
             if (filterStatus) {
                 const label = button.textContent.trim();
@@ -632,6 +644,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const answerAskAi = (question) => {
             const q = question.toLowerCase();
+            if (/school|education|saas/.test(q)) {
+                return 'School Management SaaS is Hassaan’s current product in development, a web application for managing everyday school operations. It is the first featured project; contact Hassaan for the latest product details.';
+            }
+            if (/khidmat|hackathon\s*2/.test(q)) {
+                return 'Khidmat is Hassaan’s Hackathon 2 web application. It is featured after School Management SaaS and Journey Route. Contact Hassaan to learn more about the build.';
+            }
+            if (/next\.?\s*js/.test(q)) {
+                return 'Hassaan’s verified Next.js projects include HCM Lite, an HR management platform, and SetTube, a video platform now using Next.js App Router and TypeScript. Use the Next.js project filter to explore them. SetTube’s live UI preview is an earlier frontend build.';
+            }
             if (/journey|route|travel|destination/.test(q)) {
                 return 'Journey Route is a Pakistan-first trip planner. People can plan a route and share live journey progress with trusted contacts; location sharing stays off until they choose who can follow and for how long. Distances are estimates, and the app does not claim live traffic data.';
             }
@@ -642,7 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return 'Hassaan can build full-stack applications with AI-powered features. His GenAI project uses Google Gemini to create personalized interview preparation reports, questions and roadmaps.';
             }
             if (/project|portfolio|built|work|app/.test(q)) {
-                return 'Hassaan’s featured projects include Journey Route, GenAI (an AI interview preparation app), HCM Lite (an HR management platform), MaintainIQ and several responsive web applications. Explore the Projects section for details and available demos.';
+                return 'Hassaan’s featured projects start with School Management SaaS (currently in development), Journey Route and Khidmat (Hackathon 2), followed by GenAI (an AI interview preparation app), HCM Lite, MaintainIQ and other web applications. Explore the Projects section for details and available demos.';
             }
             if (/stack|technology|technologies|tech|mern|react|node|mongo|express/.test(q)) {
                 return 'Hassaan is a MERN stack developer: MongoDB, Express, React and Node.js. His portfolio also includes work with JavaScript, Next.js, Firebase, Tailwind CSS and Google Gemini.';
